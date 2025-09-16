@@ -1,0 +1,340 @@
+/* Paleta de cores e fontes para o visual gamificado */
+:root {
+    --primary-color: #5A189A;
+    --secondary-color: #9D4EDD;
+    --accent-color: #FFC300;
+    --text-color: #F8F9FA;
+    --bg-color: #2D0067;
+    --card-bg: #4A009A;
+}
+
+/* Estilo geral */
+body {
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#quiz-container {
+    width: 90%;
+    max-width: 600px;
+    padding: 20px;
+    background-color: var(--primary-color);
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+h1, h2, h3, h4 {
+    color: var(--text-color);
+}
+
+p {
+    line-height: 1.5;
+}
+
+/* Transição de seções */
+.hidden-section {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.active-section {
+    display: block;
+    opacity: 1;
+}
+
+/* Estilo dos botões */
+.main-button, .option-button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: none;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.main-button:hover, .option-button:hover {
+    transform: translateY(-3px);
+    background-color: var(--secondary-color);
+}
+
+/* Barra de progresso */
+#progress-bar {
+    width: 100%;
+    height: 15px;
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--accent-color);
+    transition: width 0.5s ease-in-out;
+    border-radius: 10px;
+}
+
+/* Estilo dos cards de resultado */
+.result-card {
+    background-color: var(--card-bg);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    text-align: left;
+}
+
+/* Tutorial */
+#tutorial-content {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.game-tutorial-item {
+    background-color: var(--secondary-color);
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+/*
+   =================================
+   ESTILOS ESPECÍFICOS PARA OS JOGOS
+   =================================
+*/
+/* Jogo da Memória */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.memory-card {
+    width: 100%;
+    height: 80px;
+    perspective: 1000px;
+    position: relative;
+    cursor: pointer;
+}
+
+.memory-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.memory-card .memory-card-inner {
+    transform: rotateY(180deg);
+}
+
+.memory-card.flipped .memory-card-inner {
+    transform: rotateY(0deg);
+}
+
+.card-face, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+}
+
+.card-face {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.card-back {
+    background-color: var(--secondary-color);
+    transform: rotateY(180deg);
+}
+
+/* Jogo da Forca */
+#hangman-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#hangman-word {
+    font-size: 2em;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+#hangman-keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+.key-button {
+    padding: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.key-button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+.key-button:not(:disabled):hover {
+    background-color: var(--accent-color);
+}
+
+/* Jogo das Diferenças */
+.difference-container {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-top: 20px;
+}
+
+.difference-image {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: relative;
+    user-select: none;
+}
+
+.diff-icon {
+    font-size: 6em; /* Aumenta o tamanho do ícone para visualização */
+    position: relative;
+}
+
+.hotspot {
+    position: absolute;
+    width: 40px; /* Aumenta a área de clique */
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.hotspot.found {
+    background-color: rgba(255, 0, 0, 0.5); /* Efeito visual para a diferença encontrada */
+}
+/*
+   =================================
+   ESTILOS ESPECÍFICOS PARA OS JOGOS
+   =================================
+*/
+
+/* (Mantenha o CSS anterior dos outros jogos aqui) */
+
+/* NOVO: Estilo para o Jogo do Labirinto */
+#maze-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#maze {
+    display: grid;
+    border: 2px solid var(--text-color);
+}
+
+.maze-cell {
+    width: 30px;
+    height: 30px;
+    background-color: transparent;
+    border: 1px solid var(--secondary-color);
+    box-sizing: border-box;
+}
+
+.wall {
+    background-color: var(--card-bg);
+}
+
+.start, .end {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+}
+
+.player {
+    background-color: var(--accent-color);
+    border-radius: 50%;
+}
+/* NOVO: Estilos para o Tutorial dos Jogos */
+
+.tutorial-content {
+    text-align: center;
+}
+
+.game-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.game-info-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    width: 150px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.game-info-item:hover {
+    transform: translateY(-5px);
+}
+
+.game-icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.game-info-item h3 {
+    margin: 5px 0;
+    color: var(--accent-color);
+}
+
+.game-info-item p {
+    font-size: 0.9em;
+    color: var(--text-color);
+}
+
+.action-button {
+    margin-top: 20px;
+}

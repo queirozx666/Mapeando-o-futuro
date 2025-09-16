@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qual o seu curso ideal?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="quiz-container">
+        
+        <section id="start-section" class="active-section">
+            <header>
+                <h1>Descubra o seu curso ideal!</h1>
+                <p>Responda às perguntas e divirta-se com os jogos para encontrar sua carreira dos sonhos.</p>
+            </header>
+            <button id="start-button" class="main-button">Começar</button>
+            <button id="credits-button" class="main-button">Créditos</button>
+        </section>
+
+        <section id="credits-section" class="hidden-section">
+            <h2>Créditos</h2>
+            <div id="credits-content">
+                <p><strong>Desenvolvimento e Design:</strong> Bryan e Bruno</p>
+                <p><strong>Conceito do Quiz:</strong> Te ajudar a escolher o curso que você mais se encaixa.</p>
+                <p><strong>Cursos e Descrições:</strong> Etec Darcy Pereira de Moraes - Itapetininga</p>
+            </div>
+            <button id="back-to-start-button" class="main-button">Voltar</button>
+        </section>
+
+        <section id="tutorial-section" class="hidden-section">
+            <div class="card">
+                <h2>Como jogar?</h2>
+                <div class="tutorial-content">
+                    <p>O objetivo é simples: você responderá a <strong>30 perguntas</strong> para descobrir quais cursos combinam mais com você.</p>
+                    <p>No meio do caminho, para quebrar a rotina, um dos <strong>três mini-jogos</strong> abaixo aparecerá aleatoriamente. Se você vencer o desafio, você continua o quiz!</p>
+                    
+                    <div class="game-info">
+                        <div class="game-info-item">
+                            <span class="game-icon">🧠</span>
+                            <h3>Jogo da Memória</h3>
+                            <p>Encontre os pares de ícones para continuar.</p>
+                        </div>
+                        <div class="game-info-item">
+                            <span class="game-icon">🏁</span>
+                            <h3>Jogo do Labirinto</h3>
+                            <p>Use as setas do teclado para guiar o ponto até a saída.</p>
+                        </div>
+                        <div class="game-info-item">
+                            <span class="game-icon">✍️</span>
+                            <h3>Jogo da Forca</h3>
+                            <p>Adivinhe a palavra secreta para avançar.</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="start-quiz-button" class="action-button">Começar Quiz</button>
+            </div>
+        </section>
+
+        <section id="question-section" class="hidden-section">
+            <header>
+                <div id="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </header>
+            <h2 id="question-text"></h2>
+            <div id="options-container">
+                </div>
+        </section>
+
+        <section id="game-section" class="hidden-section">
+            <h2 id="game-title"></h2>
+            <div id="game-content">
+                </div>
+        </section>
+
+        <section id="results-section" class="hidden-section">
+            <h2>Seus cursos mais compatíveis:</h2>
+            <div id="results-container">
+                </div>
+            <button id="restart-button">Fazer o quiz novamente</button>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
